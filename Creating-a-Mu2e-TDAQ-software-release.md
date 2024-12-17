@@ -1,0 +1,11 @@
+This page lists the steps necessary for creating and deploying a new release of the Mu2e TDAQ software.
+
+1. Prepare a Mu2e software area will all TDAQ packages checked out: `mu2e-quick-spack-start.sh --develop --all-packages`
+1. Tag each package with the release version, merge into `stable` branch: `vi CMakeLists.txt;git commit -am"Update package version";git checkout stable;git merge develop;git tag v3_03_00`
+1. Edit the Spack package configuration file in this repository. Add a `version(v3_03_00, commit="")` block, using the commit hash from `git show`
+1. Add a `when("@v3_03_00")` block to https://github.com/Mu2e/mu2e-spack/blob/main/packages/mu2e-tdaq-suite/package.py
+1. Set the "Target Release" for any completed Issues and PRs on this project https://github.com/orgs/Mu2e/projects/6 to "Next Release"
+1. Go to the Project properties, change "Next Release" to the new version (e.g. "v3_03_00")
+1. Create a new "Target Release" tag, called "Next Release", and move it to the top of the list
+1. Duplicate the most recent "Release" view, rename to current release and edit the filter to show "target-release: v3_03_00" (corresponding to the new release, of course)
+1. Create Github Releases for each tagged pacakge, using the auto-generated release notes
