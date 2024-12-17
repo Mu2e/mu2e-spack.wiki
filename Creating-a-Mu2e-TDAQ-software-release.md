@@ -11,4 +11,4 @@ This page lists the steps necessary for creating and deploying a new release of 
 1. Create a new "Target Version" tag, called "Next Release", and move it to the top of the list
 1. Duplicate the most recent "Release" view, rename to current release and edit the filter to show "target-version: v3_03_00" (corresponding to the new release, of course)
 1. Create Github Releases for each tagged package, using the auto-generated release notes
-1. If needed, deploy driver upgrades to nodes
+1. If needed, [deploy driver upgrades to nodes](https://github.com/Mu2e/daq-operations/wiki#installing-dkms-for-kernel-modules)
