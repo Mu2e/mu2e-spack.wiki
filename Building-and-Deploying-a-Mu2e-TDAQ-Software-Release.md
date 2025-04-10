@@ -7,7 +7,7 @@
 1. Edit the Spack package configuration file in the mu2e-spack repository. Add a `version(v4_01_00, commit="")` block, using the commit hash from `git show`
    * Make sure to commit and push the changes to mu2e-spack
 1. Add a `when("@v4_01_00")` block to https://github.com/Mu2e/mu2e-spack/blob/main/packages/mu2e-tdaq-suite/package.py, with the appropriate tags for each TDAQ package (this can be used for tracking progress while tagging, as well)
-1. Tag the Mu2e/spack repository at the currently-active commit with a bundle-version tag (e.g. "Mu2e-TDAQ-v4_01_00")
+1. Tag the https://github.com/Mu2e/spack repository at the currently-active commit with a bundle-version tag (e.g. "Mu2e-TDAQ-v4_01_00")
 
 # Updating Github Project
 
